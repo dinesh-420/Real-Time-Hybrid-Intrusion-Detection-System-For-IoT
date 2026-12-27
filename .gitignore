@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Private credentials
+.env
+config.h
+
+# Runtime logs
+sensor_data.log
+alerts.log
+
+# Arduino configuration
+arduino/**/config.h

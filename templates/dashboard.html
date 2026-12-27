@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IoT Intrusion Detection System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 30px;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .alert-box {
+            white-space: pre-line;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+        }
+        .footer-note {
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <h1 class="text-center text-primary">IoT Intrusion Detection Dashboard</h1>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5 class="text-danger">Live Alerts</h5>
+                <div class="alert-box" id="alertBox">Loading alerts...</div>
+            </div>
+            <div class="col-md-6">
+                <h5 class="text-info">Threat Summary Chart</h5>
+                <canvas id="alertChart" width="400" height="250"></canvas>
+            </div>
+        </div>
+
+        <div class="row">
+            <h5 class="text-success">Latest Raw Sensor Logs</h5>
+            <pre id="sensorLogs" style="background: #eef; padding: 15px; border-radius: 5px; max-height: 200px; overflow-y: auto;"></pre>
+        </div>
+
+        <hr>
+        <div class="footer-note text-center">
+            Developed for Cybersecurity Demonstration — Real-time IoT Log Analysis using ESP8266, Flask, and Signature-based IDS.
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chart-handler.js') }}"></script>
+    <script>
+        async function loadAlerts() {
+            try {
+                const response = await fetch('/get_alerts');
+                const data = await response.text();
+                document.getElementById('alertBox').textContent = data || "No alerts yet.";
+            } catch (error) {
+                document.getElementById('alertBox').textContent = "Error fetching alerts.";
+            }
+        }
+
+        async function loadLogs() {
+            try {
+                const response = await fetch('/get_logs');
+                const data = await response.text();
+                document.getElementById('sensorLogs').textContent = data || "No logs received yet.";
+            } catch (error) {
+                document.getElementById('sensorLogs').textContent = "Error fetching logs.";
+            }
+        }
+
+        loadAlerts();
+        loadLogs();
+        setInterval(() => {
+            loadAlerts();
+            loadLogs();
+        }, 5000); // Refresh every 5 seconds
+    </script>
+</body>
+</html>
