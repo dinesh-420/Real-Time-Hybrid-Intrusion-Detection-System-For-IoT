@@ -26,6 +26,32 @@ The system uses an ESP8266 microcontroller to collect environmental data and tra
 5. Alerts are recorded and Telegram notifications are sent.
 6. The web dashboard displays alerts, sensor logs and threat summaries.
 
+## Project Screenshots
+
+### 1. Hardware Setup
+
+![Hardware Setup](screenshots/hardware-setup.jpeg)
+
+### 2. Web Monitoring Dashboard
+
+![Web Dashboard](screenshots/dashboard.png)
+
+### 3. Telegram Notifications
+
+![Telegram Alerts](screenshots/telegram-alerts.png)
+
+### 4. Terminal Output
+
+![Terminal Output](screenshots/terminal-output.png)
+
+### 5. Code Implementation
+
+![Code Implementation](screenshots/code.png)
+
+### 6. Additional Terminal View
+
+![Terminal View](screenshots/terminal.png)
+
 ## Technologies Used
 
 - **Hardware:** ESP8266, DHT11, PIR sensor
@@ -39,7 +65,7 @@ The system uses an ESP8266 microcontroller to collect environmental data and tra
 ## Project Structure
 
 ```text
-Real-Time-Hybrid-Intrusion-Detection/
+Real-Time-Hybrid-Intrusion-Detection-System-For-IoT/
 │
 ├── app.py
 ├── ids_engine.py
@@ -53,6 +79,14 @@ Real-Time-Hybrid-Intrusion-Detection/
 │       ├── sensor_test.ino
 │       └── config.example.h
 │
+├── screenshots/
+│   ├── hardware-setup.jpeg
+│   ├── dashboard.png
+│   ├── telegram-alerts.png
+│   ├── terminal-output.png
+│   ├── terminal.png
+│   └── code.png
+│
 ├── templates/
 │   └── dashboard.html
 │
@@ -63,20 +97,21 @@ Real-Time-Hybrid-Intrusion-Detection/
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
+git clone https://github.com/dinesh-420/Real-Time-Hybrid-Intrusion-Detection-System-For-IoT.git
+
+cd Real-Time-Hybrid-Intrusion-Detection-System-For-IoT
 ```
 
-### 2. Install Python dependencies
+### 2. Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure Telegram credentials
+### 3. Configure Telegram Credentials
 
 Set the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` environment variables locally.
 
@@ -88,7 +123,7 @@ Copy `config.example.h` as `config.h` and enter your Wi-Fi credentials locally.
 
 Update the Flask server URL in `sensor_test.ino` with your computer's local IP address.
 
-### 5. Run the application
+### 5. Run the Application
 
 Start the Flask application:
 
@@ -118,6 +153,7 @@ Uses statistical thresholds learned from initial sensor readings to identify unu
 - The current implementation is intended for controlled local demonstrations.
 - HTTP communication is not encrypted or authenticated.
 - Detection accuracy depends on the configured signatures and baseline thresholds.
+- Physical hardware testing should be verified separately before claiming full hardware validation.
 
 ## Future Improvements
 
