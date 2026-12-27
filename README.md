@@ -101,7 +101,6 @@ Real-Time-Hybrid-Intrusion-Detection-System-For-IoT/
 
 ```bash
 git clone https://github.com/dinesh-420/Real-Time-Hybrid-Intrusion-Detection-System-For-IoT.git
-
 cd Real-Time-Hybrid-Intrusion-Detection-System-For-IoT
 ```
 
@@ -124,8 +123,6 @@ Copy `config.example.h` as `config.h` and enter your Wi-Fi credentials locally.
 Update the Flask server URL in `sensor_test.ino` with your computer's local IP address.
 
 ### 5. Run the Application
-
-Start the Flask application:
 
 ```bash
 python app.py
