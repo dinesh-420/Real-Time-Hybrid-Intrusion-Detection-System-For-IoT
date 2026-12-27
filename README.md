@@ -162,6 +162,11 @@ Uses statistical thresholds learned from initial sensor readings to identify unu
 - Improved detection techniques and evaluation.
 - Cloud deployment and remote monitoring.
 
+## Team Members
+
+- **Arunagiri M**
+- **Amithesh K.U**
+
 ## Author
 
 **Dinesh S**
